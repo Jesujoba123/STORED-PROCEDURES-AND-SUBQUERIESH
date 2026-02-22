@@ -1,0 +1,41 @@
+-- Stored Procedure
+
+CREATE PROCEDURE TEST
+AS
+SELECT *
+FROM EmployeeDemographic
+
+EXEC TEST
+
+-- Today's Topic: Subqueries- (in the select, from and where statement) 
+
+SELECT *
+FROM EmployeeSalary
+
+--Subquery in Select
+SELECT EmployeeID, Salary, (SELECT AVG(Salary) FROM EmployeeSalary) AS AllAvgSalary
+FROM EmployeeSalary
+
+-- How to do it With Partition By
+SELECT EmployeeID, Salary, AVG(Salary) OVER () AS AllAvgSalary
+FROM EmployeeSalary
+
+-- Subquery in From
+SELECT a.EmployeeID, AllAvgSalary
+FROM (SELECT EmployeeID, Salary, AVG(Salary) OVER () AS AllAvgSalary
+      FROM EmployeeSalary) a
+
+-- Subquery in Where
+SELECT EmployeeID, JobTitle, Salary 
+FROM EmployeeSalary
+WHERE EmployeeID in (
+      SELECT EmployeeID
+      FROM EmployeeDemographic
+      WHERE Age > 30)
+
+
+
+
+
+
+
